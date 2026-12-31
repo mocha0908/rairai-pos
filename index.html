@@ -2052,7 +2052,9 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
-  </style>
+  /* UI-AUDIT-20261231 — actual POS touch controls */
+@media(pointer:coarse),(max-width:760px){.search-input,.control-input,.waiting-select{min-height:44px;font-size:16px}.qty-ctrl{grid-template-columns:44px minmax(44px,1fr) 44px;max-width:100%}.qty-btn{width:44px;height:44px;min-width:44px;min-height:44px}.qty-num{width:100%;min-width:44px;height:44px;font-size:16px}.mode-btn,.view-btn,.icon-btn,.create-product-btn,.receipt-cta{min-height:44px}}
+</style>
 </head>
 <body>
   <div id="main-ui" class="no-print">
