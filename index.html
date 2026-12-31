@@ -2054,6 +2054,184 @@
     }
   /* UI-AUDIT-20261231 — actual POS touch controls */
 @media(pointer:coarse),(max-width:760px){.search-input,.control-input,.waiting-select{min-height:44px;font-size:16px}.qty-ctrl{grid-template-columns:44px minmax(44px,1fr) 44px;max-width:100%}.qty-btn{width:44px;height:44px;min-width:44px;min-height:44px}.qty-num{width:100%;min-width:44px;height:44px;font-size:16px}.mode-btn,.view-btn,.icon-btn,.create-product-btn,.receipt-cta{min-height:44px}}
+
+/* ASSESSMENT DESK vNext — presentation only; receipt/print/auth/logic remain unchanged. */
+:root:not([data-theme="dark"]) #main-ui{--main:#126457;--main-2:#1a7668;--main-text:#173c37;--main-soft:#e8f4ee;--ink:#172c2d;--muted:#526866;--line:#dbe5e2;--line-strong:#c6d7d1;--surface:#fff;--surface-soft:#f3f8f6;--surface-sunken:#f5f7f8;--footer-bg:#fff;--price:#18332d}
+#main-ui .brand-mark.pk-mark{background:var(--main-text);color:#fff;box-shadow:none}
+.assessment-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+.assessment-catalog,.assessment-rail{min-width:0}
+.assessment-rail{display:flex;flex-direction:column;gap:12px;order:-1}
+.assessment-heading{padding:12px 16px 0;display:flex;gap:8px;align-items:flex-end;justify-content:space-between}
+.assessment-heading h1{font-size:1.05rem;font-weight:800;line-height:1.35;margin:3px 0 0;color:var(--ink)}
+.assessment-kicker{display:block;font-size:.62rem;letter-spacing:.1em;font-weight:800;color:var(--muted)}
+.assessment-hint{font-size:.7rem;color:var(--muted)}
+.assessment-customer-card{min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.assessment-customer-name{padding:12px 14px;border-bottom:1px solid var(--line)}
+.assessment-rail #customer-info-panel{border:0;margin:0;border-radius:0;width:100%}
+.assessment-rail #customer-info-panel summary{min-height:44px;padding:12px 14px;flex-wrap:wrap}
+.assessment-rail #customer-info-panel .customer-panel-body{padding:12px 14px}
+.assessment-rail .customer-grid{grid-template-columns:minmax(0,1fr)}
+.assessment-rail .customer-grid .wide-field{grid-column:auto}
+.assessment-rail .customer-summary{white-space:normal;overflow-wrap:anywhere}
+#control-panel .primary-fields{grid-template-columns:minmax(0,1fr) auto;padding:12px 16px;gap:12px;border-top:0}
+#control-panel .receipt-cta-wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end}
+#control-panel .receipt-cta-wrap .receipt-cta,#control-panel .receipt-cta-wrap .create-product-btn{min-height:44px}
+#control-panel .filter-row{grid-template-columns:76px minmax(0,1fr)}
+#control-panel .filter-layout{grid-template-columns:minmax(0,1fr)}
+#control-panel .display-settings{grid-template-columns:auto minmax(0,1fr) auto;display:grid;align-items:center;border-left:0;border-top:1px solid var(--line);padding:8px 0 0}
+#control-panel .filter-grid{display:flex;flex-wrap:wrap;gap:5px}
+#control-panel .filter-btn{min-height:36px;min-width:40px}
+#control-panel .results-toolbar{gap:8px;padding:10px 14px;flex-wrap:wrap}
+#control-panel .results-hint{font-size:.67rem;white-space:normal;line-height:1.5}
+#control-panel .search-input{min-height:48px;font-size:1rem}
+#control-panel .search-clear{min-width:44px;min-height:44px}
+.assessment-catalog .product-card{border-radius:8px;box-shadow:none;min-width:0}
+.assessment-catalog .product-card.has-value{border:1px solid var(--main);background:var(--main-soft)}
+.assessment-catalog .product-card:hover{box-shadow:none;transform:none}
+.assessment-catalog .product-name{font-size:.84rem;line-height:1.45;min-height:0;overflow-wrap:anywhere;-webkit-line-clamp:3}
+.assessment-product-meta{font-size:.69rem;line-height:1.5;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
+.assessment-catalog .product-image-wrap{background:var(--surface-soft)}
+.assessment-catalog .rank-table{border-spacing:0 3px;font-size:.73rem;table-layout:fixed}
+.assessment-catalog .rank-label{width:30px}
+.assessment-catalog .rank-control-cell{width:138px}
+#main-ui .qty-ctrl{grid-template-columns:44px minmax(40px,1fr) 44px;max-width:100%;border-radius:7px}
+#main-ui .qty-btn{height:44px;min-height:44px;min-width:44px;width:44px}
+#main-ui .qty-num{height:44px;min-height:44px;min-width:40px;width:100%;font-size:16px}
+#main-ui .qty-ctrl.has-value{background:var(--main-soft);border-color:var(--main);color:var(--main-text);box-shadow:none}
+:root[data-theme="dark"] #main-ui .qty-ctrl.has-value{background:var(--main);color:#fff}
+#main-ui .qty-ctrl.has-value .qty-num{border-color:var(--line-strong)}
+#main-ui .qty-num:focus-visible,#main-ui button:focus-visible,#main-ui input:focus-visible,#main-ui select:focus-visible,#main-ui summary:focus-visible{outline:3px solid var(--main-2);outline-offset:2px}
+#main-ui .qty-num:focus-visible{outline-offset:-3px}
+.assessment-catalog .card-grid:not(.list-view){grid-template-columns:repeat(auto-fill,minmax(min(282px,100%),1fr))}
+.assessment-catalog .list-view .product-card{display:grid;grid-template-columns:96px minmax(0,1fr);min-height:0}
+.assessment-catalog .list-view .product-image-wrap{min-height:0;height:auto;align-self:start;min-height:108px;border-bottom:0}
+.assessment-catalog .list-view .product-image{max-height:125px}
+.assessment-catalog .list-view .product-body{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.7fr);align-items:start;gap:12px;padding:12px}
+.assessment-catalog .list-view .rank-table{grid-column:2;min-width:0;margin:0}
+.assessment-catalog .list-view .rank-table tbody{display:grid;grid-template-columns:1fr;gap:4px}
+.assessment-catalog .list-view .rank-table tr{display:table;table-layout:fixed;width:100%}
+.assessment-catalog .list-view .card-subtotal{grid-column:1/-1;margin-top:2px}
+.assessment-rail .selection-drawer:not(.open){visibility:hidden}
+.assessment-rail .selection-drawer.open{visibility:visible}
+.assessment-rail .drawer-close,.assessment-rail .drawer-delete{min-width:44px;min-height:44px;width:44px;height:44px}
+.assessment-rail .drawer-list{min-height:0}
+.waiting-wrap .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.waiting-wrap .waiting-select{width:132px;max-width:100%;min-width:112px}
+.assessment-rail .drawer-item-name{font-size:.8rem;overflow-wrap:anywhere}
+.assessment-rail .drawer-item-price{font-size:.78rem}
+.assessment-rail .drawer-memo{font-size:.75rem}
+.assessment-rail .drawer-clear{min-height:44px}
+.assessment-rail .footer-bar{min-height:var(--footer-height);background:var(--surface);color:var(--ink);border-top:1px solid var(--line);box-shadow:0 -8px 22px #17302c12;padding-inline:12px;z-index:1050}
+.assessment-rail .total-label,.assessment-rail .total-qty{color:var(--muted)}
+.assessment-rail .footer-btn{min-height:44px;border:1px solid var(--line-strong);color:var(--ink);background:var(--surface);padding:8px 10px;border-radius:7px;min-width:44px}
+.assessment-rail .footer-btn.primary{background:var(--main);border-color:var(--main);color:#fff}
+.assessment-rail .footer-btn.save{border-color:var(--main);color:var(--main-text)}
+.assessment-rail .footer-btn:hover:not(:disabled){background:var(--main-soft);color:var(--main-text)}
+.assessment-rail .footer-btn.primary:hover{background:var(--main-2);color:#fff}
+@media(min-width:1180px){
+ body:not(.receipt-open):not(.offer-result-open){padding-bottom:0}
+ .assessment-layout{grid-template-columns:minmax(0,1fr) minmax(315px,355px);gap:18px}
+ .assessment-rail{order:0;position:sticky;top:126px;max-height:calc(100dvh - 142px);overflow:auto;overscroll-behavior:contain;padding-bottom:3px}
+ .assessment-customer-card{flex-shrink:0}
+ .assessment-rail .selection-drawer{position:static;inset:auto;z-index:auto;width:auto;display:flex;flex-direction:column;transform:none;visibility:visible!important;transition:none;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);box-shadow:none;min-height:172px;flex-shrink:0}
+ .assessment-rail .drawer-header{padding:12px 14px;border-bottom:1px solid var(--line)}
+ .assessment-rail .drawer-header .drawer-close{display:none}
+ .assessment-rail .drawer-list{max-height:300px;overflow:auto;padding:0 12px}
+ .assessment-rail .drawer-item{border:0;border-radius:0;border-bottom:1px solid var(--line);margin:0;padding:10px 0;box-shadow:none}
+ .assessment-rail .drawer-item+.drawer-item{margin:0}
+ .assessment-rail .drawer-empty{min-height:120px;line-height:1.5}
+ .assessment-rail .drawer-footer{display:none}
+ .assessment-rail .footer-bar{position:sticky;inset:auto;bottom:0;z-index:1;display:block;flex-shrink:0;border:1px solid var(--line);border-radius:10px;box-shadow:none;background:var(--surface-soft);padding:14px}
+ .assessment-rail .total-block{display:flex;flex-direction:column;gap:4px;align-items:stretch;margin-bottom:12px}
+ .assessment-rail .total-block>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:6px}
+ .assessment-rail .total-label{font-size:.75rem}
+ .assessment-rail .total-amount{font-size:1.65rem}
+ .assessment-rail .total-qty{font-size:.73rem}
+ .assessment-rail .footer-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ .assessment-rail .footer-btn.primary{grid-column:1/-1;grid-row:1;min-height:48px}
+ .assessment-rail .footer-btn.save{grid-column:1/-1;grid-row:2}
+ .assessment-rail .footer-btn.drawer{display:none}
+ .assessment-rail .footer-btn.secondary{display:inline-flex}
+ .assessment-rail .footer-btn span{display:inline}
+ .assessment-catalog .list-view .product-body{grid-template-columns:minmax(120px,.62fr) minmax(0,2fr);gap:12px}
+ .assessment-catalog .list-view .rank-table tbody{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px}
+ #main-ui .drawer-open{overflow:visible}
+}
+@media(761px <= width < 1180px){
+ .assessment-customer-card{display:grid;grid-template-columns: minmax(180px,.55fr) minmax(0,1fr)}
+ .assessment-customer-name{border-bottom:0;border-right:1px solid var(--line)}
+ .assessment-catalog .list-view .rank-table tbody{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px}
+}
+@media(max-width:760px){
+ :root{--footer-height:110px}
+ .assessment-layout{gap:10px}
+ .assessment-rail{gap:8px}
+ .assessment-rail .assessment-customer-name{padding:10px 12px}
+ #control-panel .primary-fields{grid-template-columns:1fr;gap:8px;padding:10px 12px}
+ #control-panel .receipt-cta-wrap{display:flex;justify-content:space-between}
+ #control-panel .receipt-cta-wrap .create-product-btn,#control-panel .receipt-cta-wrap .receipt-cta{flex:1}
+ .assessment-heading{padding:10px 12px 0}
+ .assessment-hint{font-size:.65rem}
+ #control-panel .filter-row{grid-template-columns:1fr;gap:5px}
+ #control-panel .filter-grid{gap:5px}
+ #control-panel .filter-btn{min-height:44px}
+ #control-panel .display-settings{grid-template-columns:1fr 1fr}
+ #control-panel .settings-label{display:none}
+ #control-panel .compact-setting-row{grid-column:1/-1}
+ .assessment-catalog .card-grid:not(.list-view){grid-template-columns:1fr}
+ .assessment-catalog .card-grid:not(.list-view) .product-card{display:block}
+ .assessment-catalog .card-grid:not(.list-view) .product-image-wrap{height:120px;min-height:0;border-right:0;border-bottom:1px solid var(--line-soft)}
+ .assessment-catalog .list-view .product-card{grid-template-columns:70px minmax(0,1fr);padding:8px;gap:8px}
+ .assessment-catalog .list-view .product-image-wrap{height:90px;min-height:90px;border:1px solid var(--line);border-radius:6px}
+ .assessment-catalog .list-view .product-body{display:contents}
+ .assessment-catalog .list-view .product-identity{grid-column:2;align-self:center}
+ .assessment-catalog .list-view .rank-table{grid-column:1/-1}
+ .assessment-catalog .list-view .rank-table tbody{grid-template-columns:1fr;gap:3px}
+ .assessment-catalog .rank-table tr{display:table;table-layout:fixed;width:100%}
+ .assessment-rail .footer-bar{display:flex;flex-direction:column;gap:6px;padding:7px 10px calc(7px + env(safe-area-inset-bottom));align-items:stretch}
+ .assessment-rail .total-block{display:flex;justify-content:space-between;align-items:center;gap:4px}
+ .assessment-rail .total-block>div:first-child{display:flex;align-items:baseline;gap:8px}
+ .assessment-rail .total-label{display:block;font-size:.68rem}
+ .assessment-rail .total-amount{font-size:1.24rem}
+ .assessment-rail .total-qty{font-size:.7rem;white-space:normal;text-align:right}
+ .assessment-rail .footer-actions{display:grid;grid-template-columns:1fr 1fr 1fr 1.2fr;gap:5px}
+ .assessment-rail .footer-btn{font-size:.7rem;min-width:0;padding:6px 4px;gap:4px;line-height:1.25}
+ .assessment-rail .footer-btn span{display:inline;white-space:normal}
+ .assessment-rail .footer-btn.secondary{display:none}
+ .assessment-rail .footer-btn i{font-size:.8rem}
+ .assessment-rail .drawer-list{padding:10px}
+}
+/* Compact grade cells: preserve each native row, control and accessible label. */
+.assessment-catalog .list-view .product-body{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:8px;padding:8px 10px;container-type:inline-size}
+.assessment-catalog .list-view .product-identity{grid-column:1/-1;padding-right:48px}
+.assessment-catalog .list-view .rank-table{grid-column:1/-1;display:block;width:100%;border-spacing:0}
+.assessment-catalog .list-view .rank-table tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.assessment-catalog .list-view .rank-table tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 5px;padding:5px;border:1px solid var(--line);border-radius:7px;background:var(--surface)}
+.assessment-catalog .list-view .rank-table tr.has-qty{border-color:var(--main);background:var(--main-soft)}
+.assessment-catalog .list-view .rank-table tr td{padding:0!important;width:auto;min-width:0;background:transparent!important;border-radius:0!important}
+.assessment-catalog .list-view .rank-table .rank-label{grid-column:1;font-size:.72rem}
+.assessment-catalog .list-view .rank-table .rank-price{grid-column:2;text-align:right;font-size:.73rem;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+.assessment-catalog .list-view .rank-table .rank-price-change{display:block;font-size:.63rem;white-space:normal}
+.assessment-catalog .list-view .rank-table .rank-control-cell{grid-column:1/-1}
+.assessment-catalog .list-view .rank-table .qty-ctrl{display:grid;width:100%;grid-template-columns:44px minmax(36px,1fr) 44px}
+.assessment-catalog .list-view .rank-table .qty-num{min-width:36px}
+.assessment-catalog .list-view .card-subtotal{padding-top:5px;margin:0}
+@container(min-width:448px){.assessment-catalog .list-view .rank-table tbody{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container(min-width:730px){.assessment-catalog .list-view .rank-table tbody{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:760px){
+ .assessment-catalog .list-view .product-card{grid-template-columns:64px minmax(0,1fr);gap:6px}
+ .assessment-catalog .list-view .product-body{display:contents;container-type:normal}
+ .assessment-catalog .list-view .product-identity{grid-column:2;align-self:center;padding-right:41px}
+ .assessment-catalog .list-view .rank-table{grid-column:1/-1}
+ .assessment-catalog .list-view .rank-table tbody{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .assessment-catalog .list-view .product-image-wrap{height:72px;min-height:72px}
+ .assessment-catalog .list-view .product-image{max-height:72px}
+}
+@media(max-width:310px){.assessment-catalog .list-view .rank-table tbody{grid-template-columns:1fr}}
+@media(max-width:410px){.assessment-rail .footer-btn i{display:none}.assessment-rail .footer-btn span{display:inline}}
+@media(prefers-reduced-motion:reduce){.assessment-catalog .product-card,.assessment-rail .selection-drawer,.assessment-rail .footer-btn{transition:none!important;animation:none!important}}
+@media print{.assessment-layout,.assessment-rail{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -2131,12 +2309,11 @@
           満額（状態S）査定以外は返送希望のお客様です
         </div>
 
+        <div class="assessment-layout">
+          <div class="assessment-catalog">
         <section id="control-panel" class="control-panel" aria-label="検索と絞り込み">
+          <div class="assessment-heading"><div><span class="assessment-kicker">RAIRAI / ASSESSMENT DESK</span><h1>商品を選択</h1></div><span class="assessment-hint">カード名・型番で検索</span></div>
           <div class="primary-fields">
-            <div>
-              <label class="field-label" for="cust-name">お客様名</label>
-              <input type="text" id="cust-name" class="control-input" placeholder="例：山田 太郎" autocomplete="off">
-            </div>
             <div class="search-field">
               <label class="field-label" for="search">カード名・型番検索</label>
               <div class="search-wrap">
@@ -2165,55 +2342,7 @@
             </div>
           </div>
 
-          <details id="customer-info-panel" class="customer-panel">
-            <summary>
-              <span><i class="bi bi-person-vcard me-1" aria-hidden="true"></i>顧客情報・振込情報</span>
-              <span id="customer-summary" class="customer-summary">電話番号・振込情報を確認</span>
-              <i class="bi bi-chevron-down summary-chevron" aria-hidden="true"></i>
-            </summary>
-            <div class="customer-panel-body">
-              <div id="application-info" class="application-info" hidden></div>
-              <div class="customer-grid">
-                <div>
-                  <label class="field-label" for="cust-tel">電話番号</label>
-                  <input id="cust-tel" class="control-input" type="tel" inputmode="tel" placeholder="電話番号" data-case-field="tel">
-                </div>
-                <div>
-                  <label class="field-label" for="cust-cancel-status">満額（状態S）以外の返送</label>
-                  <select id="cust-cancel-status" class="control-input" data-case-field="cancelIfSubMax">
-                    <option value="希望しない">希望しない</option>
-                    <option value="希望する">希望する</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="field-label" for="cust-bank-name">金融機関名</label>
-                  <input id="cust-bank-name" class="control-input" type="text" placeholder="銀行名" data-case-field="bankName">
-                </div>
-                <div>
-                  <label class="field-label" for="cust-bank-branch">支店名</label>
-                  <input id="cust-bank-branch" class="control-input" type="text" placeholder="支店名" data-case-field="bankBranch">
-                </div>
-                <div>
-                  <label class="field-label" for="cust-bank-type">口座種別</label>
-                  <select id="cust-bank-type" class="control-input" data-case-field="bankType">
-                    <option value="">未選択</option>
-                    <option value="普通">普通</option>
-                    <option value="当座">当座</option>
-                    <option value="貯蓄">貯蓄</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="field-label" for="cust-bank-num">口座番号</label>
-                  <input id="cust-bank-num" class="control-input" type="text" inputmode="numeric" placeholder="口座番号" data-case-field="bankNum" autocomplete="off">
-                  <div id="bank-num-hint" class="field-hint"></div>
-                </div>
-                <div class="wide-field">
-                  <label class="field-label" for="cust-bank-holder">口座名義</label>
-                  <input id="cust-bank-holder" class="control-input" type="text" placeholder="口座名義（カナ）" data-case-field="bankHolder">
-                </div>
-              </div>
-            </div>
-          </details>
+
 
           <details id="filter-panel" class="filter-panel">
             <summary>
@@ -2284,6 +2413,110 @@
         </div>
         <div id="display-container" class="card-grid" aria-live="polite"></div>
         <div id="pagination-container" class="pagination-area"></div>
+          </div>
+          <aside class="assessment-rail" aria-label="顧客情報と選択商品">
+            <div class="assessment-customer-card">            <div class="assessment-customer-name">
+              <label class="field-label" for="cust-name">お客様名</label>
+              <input type="text" id="cust-name" class="control-input" placeholder="例：山田 太郎" autocomplete="off">
+            </div>
+          <details id="customer-info-panel" class="customer-panel">
+            <summary>
+              <span><i class="bi bi-person-vcard me-1" aria-hidden="true"></i>顧客情報・振込情報</span>
+              <span id="customer-summary" class="customer-summary">電話番号・振込情報を確認</span>
+              <i class="bi bi-chevron-down summary-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="customer-panel-body">
+              <div id="application-info" class="application-info" hidden></div>
+              <div class="customer-grid">
+                <div>
+                  <label class="field-label" for="cust-tel">電話番号</label>
+                  <input id="cust-tel" class="control-input" type="tel" inputmode="tel" placeholder="電話番号" data-case-field="tel">
+                </div>
+                <div>
+                  <label class="field-label" for="cust-cancel-status">満額（状態S）以外の返送</label>
+                  <select id="cust-cancel-status" class="control-input" data-case-field="cancelIfSubMax">
+                    <option value="希望しない">希望しない</option>
+                    <option value="希望する">希望する</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="cust-bank-name">金融機関名</label>
+                  <input id="cust-bank-name" class="control-input" type="text" placeholder="銀行名" data-case-field="bankName">
+                </div>
+                <div>
+                  <label class="field-label" for="cust-bank-branch">支店名</label>
+                  <input id="cust-bank-branch" class="control-input" type="text" placeholder="支店名" data-case-field="bankBranch">
+                </div>
+                <div>
+                  <label class="field-label" for="cust-bank-type">口座種別</label>
+                  <select id="cust-bank-type" class="control-input" data-case-field="bankType">
+                    <option value="">未選択</option>
+                    <option value="普通">普通</option>
+                    <option value="当座">当座</option>
+                    <option value="貯蓄">貯蓄</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="cust-bank-num">口座番号</label>
+                  <input id="cust-bank-num" class="control-input" type="text" inputmode="numeric" placeholder="口座番号" data-case-field="bankNum" autocomplete="off">
+                  <div id="bank-num-hint" class="field-hint"></div>
+                </div>
+                <div class="wide-field">
+                  <label class="field-label" for="cust-bank-holder">口座名義</label>
+                  <input id="cust-bank-holder" class="control-input" type="text" placeholder="口座名義（カナ）" data-case-field="bankHolder">
+                </div>
+              </div>
+            </div>
+          </details></div>
+  <aside id="selection-drawer" class="selection-drawer no-print" aria-hidden="true" aria-label="選択中の商品">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-title">選択中の商品</div>
+        <div id="drawer-caption" class="drawer-caption">商品・数量・メモをまとめて編集</div>
+      </div>
+      <button class="drawer-close" type="button" onclick="closeSelectionDrawer()" aria-label="選択一覧を閉じる">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div id="selected-drawer-list" class="drawer-list"></div>
+    <div class="drawer-footer">
+      <div class="drawer-total">
+        <span id="drawer-total-qty">0種類・0枚</span>
+        <strong><span id="drawer-total-amount">¥0</span></strong>
+      </div>
+      <button class="drawer-clear" type="button" onclick="clearCurrentCase()">
+        <i class="bi bi-eraser me-1" aria-hidden="true"></i>現在の査定内容を空にする
+      </button>
+    </div>
+  </aside>
+  <footer class="footer-bar no-print">
+    <div class="total-block">
+      <div>
+        <div class="total-label">現在の査定合計</div>
+        <div class="total-amount"><span id="t-amt">¥0</span></div>
+      </div>
+      <div class="total-qty"><span id="t-types">0</span>種類・合計<span id="t-qty">0</span>枚</div>
+    </div>
+    <div class="footer-actions">
+      <button id="btn-undo" class="footer-btn undo" type="button" onclick="undoLastAction()" aria-label="1つ戻す" disabled>
+        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span>1つ戻す</span>
+      </button>
+      <button class="footer-btn secondary" type="button" onclick="clearCurrentCase()">
+        <i class="bi bi-eraser" aria-hidden="true"></i><span>査定を空に</span>
+      </button>
+      <button class="footer-btn drawer" type="button" onclick="openSelectionDrawer()" aria-controls="selection-drawer" aria-expanded="false" aria-label="選択一覧">
+        <i class="bi bi-card-checklist" aria-hidden="true"></i><span>選択一覧</span>
+      </button>
+      <button id="btn-save-temp" class="footer-btn save" type="button" onclick="saveTemp()" aria-label="一時保存">
+        <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i><span>一時保存</span>
+      </button>
+      <button class="footer-btn primary" type="button" onclick="showReceipt()">
+        <i class="bi bi-receipt" aria-hidden="true"></i><span>明細確認</span>
+      </button>
+    </div>
+  </footer>
+          </aside>
+        </div>
       </section>
 
       <section id="履歴モード" style="display:none;">
@@ -2403,55 +2636,10 @@
     </div>
   </section>
 
-  <footer class="footer-bar no-print">
-    <div class="total-block">
-      <div>
-        <div class="total-label">現在の査定合計</div>
-        <div class="total-amount"><span id="t-amt">¥0</span></div>
-      </div>
-      <div class="total-qty"><span id="t-types">0</span>種類・合計<span id="t-qty">0</span>枚</div>
-    </div>
-    <div class="footer-actions">
-      <button id="btn-undo" class="footer-btn undo" type="button" onclick="undoLastAction()" disabled>
-        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span>1つ戻す</span>
-      </button>
-      <button class="footer-btn secondary" type="button" onclick="clearCurrentCase()">
-        <i class="bi bi-eraser" aria-hidden="true"></i><span>査定を空に</span>
-      </button>
-      <button class="footer-btn drawer" type="button" onclick="openSelectionDrawer()">
-        <i class="bi bi-card-checklist" aria-hidden="true"></i><span>選択一覧</span>
-      </button>
-      <button id="btn-save-temp" class="footer-btn save" type="button" onclick="saveTemp()">
-        <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i><span>一時保存</span>
-      </button>
-      <button class="footer-btn primary" type="button" onclick="showReceipt()">
-        <i class="bi bi-receipt" aria-hidden="true"></i><span>明細確認</span>
-      </button>
-    </div>
-  </footer>
+
 
   <div id="drawer-backdrop" class="drawer-backdrop no-print" onclick="closeSelectionDrawer()"></div>
-  <aside id="selection-drawer" class="selection-drawer no-print" aria-hidden="true" aria-label="選択中の商品">
-    <div class="drawer-header">
-      <div>
-        <div class="drawer-title">選択中の商品</div>
-        <div id="drawer-caption" class="drawer-caption">商品・数量・メモをまとめて編集</div>
-      </div>
-      <button class="drawer-close" type="button" onclick="closeSelectionDrawer()" aria-label="選択一覧を閉じる">
-        <i class="bi bi-x-lg" aria-hidden="true"></i>
-      </button>
-    </div>
-    <div id="selected-drawer-list" class="drawer-list"></div>
-    <div class="drawer-footer">
-      <div class="drawer-total">
-        <span id="drawer-total-qty">0種類・0枚</span>
-        <strong><span id="drawer-total-amount">¥0</span></strong>
-      </div>
-      <button class="drawer-clear" type="button" onclick="clearCurrentCase()">
-        <i class="bi bi-eraser me-1" aria-hidden="true"></i>現在の査定内容を空にする
-      </button>
-    </div>
-  </aside>
+
 
   <div id="product-modal-backdrop" class="product-modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="product-modal-title" onclick="handleProductModalBackdrop(event)">
     <form id="product-form" class="product-modal" onsubmit="saveCustomProduct(event)">
@@ -2676,7 +2864,7 @@
     let tempLogMeta = {};
     let currentPage = 1;
     let itemsPerPage = 20;
-    let viewMode = "grid";
+    let viewMode = "list";
     let selectedOnly = false;
     let cardsLoading = true;
     let cardsLoadError = false;
@@ -2918,7 +3106,7 @@
     }
 
     function loadPreferences() {
-      viewMode = localStorage.getItem(VIEW_MODE_KEY) === "list" ? "list" : "grid";
+      viewMode = localStorage.getItem(VIEW_MODE_KEY) === "grid" ? "grid" : "list";
       const savedPerPage = Number(localStorage.getItem(PER_PAGE_KEY));
       itemsPerPage = [20, 40, 60].includes(savedPerPage) ? savedPerPage : 20;
       document.getElementById("per-page").value = String(itemsPerPage);
@@ -3430,8 +3618,11 @@
             <div class="image-fallback"><i class="bi bi-image" aria-hidden="true"></i><span>画像なし</span></div>
           </div>
           <div class="product-body">
+            <div class="product-identity">
             ${card._custom ? `<div class="custom-product-badge"><i class="bi ${isDeduction ? "bi-dash-circle" : "bi-device-ssd"}"></i>${isDeduction ? "控除項目" : "この端末で作成"}</div>` : ""}
             <div class="product-name" title="${escapeHtml(card.name)}">${escapeHtml(card.name)}</div>
+            <div class="assessment-product-meta">${escapeHtml([card.code, card.rarity].filter(Boolean).join(" · "))}</div>
+            </div>
             <table class="rank-table" aria-label="${escapeHtml(card.name)}のランク別価格"><tbody>${rows}</tbody></table>
             ${hasValue ? `<div class="card-subtotal"><span>小計</span><strong>${formatYen(cardSubtotal)}</strong></div>` : ""}
           </div>
@@ -3714,20 +3905,78 @@
       showToast("商品メモを保存しました");
     }
 
+    // ASSESSMENT DESK: presentation-only responsive dock. No data, pricing or save logic.
+    const assessmentDesktop = window.matchMedia("(min-width: 1180px)");
+    let selectionInvoker = null;
+    function setSelectionDrawerPresentation(open, restoreFocus = false) {
+      const drawer = document.getElementById("selection-drawer");
+      const backdrop = document.getElementById("drawer-backdrop");
+      const trigger = document.querySelector(".footer-btn.drawer");
+      const desktop = assessmentDesktop.matches;
+      const mobileOpen = !desktop && open;
+      const focusedInside = drawer.contains(document.activeElement);
+      drawer.classList.toggle("open", mobileOpen);
+      drawer.setAttribute("aria-hidden", String(!(desktop || mobileOpen)));
+      drawer.inert = !(desktop || mobileOpen);
+      backdrop.classList.toggle("open", mobileOpen);
+      document.body.classList.toggle("drawer-open", mobileOpen);
+      trigger?.setAttribute("aria-expanded", String(desktop || mobileOpen));
+      if (mobileOpen) {
+        drawer.setAttribute("role", "dialog");
+        drawer.setAttribute("aria-modal", "true");
+      } else {
+        drawer.removeAttribute("role");
+        drawer.removeAttribute("aria-modal");
+      }
+      if (!desktop && !mobileOpen && restoreFocus && focusedInside) {
+        const target = selectionInvoker?.getClientRects().length ? selectionInvoker : trigger;
+        if (target?.getClientRects().length) target.focus({preventScroll: true});
+      }
+      if (!mobileOpen) selectionInvoker = null;
+    }
+
     function openSelectionDrawer() {
       renderSelectionDrawer();
-      document.getElementById("selection-drawer").classList.add("open");
-      document.getElementById("selection-drawer").setAttribute("aria-hidden", "false");
-      document.getElementById("drawer-backdrop").classList.add("open");
-      document.body.classList.add("drawer-open");
+      selectionInvoker = document.activeElement;
+      if (assessmentDesktop.matches) {
+        setSelectionDrawerPresentation(false);
+        const drawer = document.getElementById("selection-drawer");
+        drawer.tabIndex = -1;
+        drawer.focus({preventScroll: true});
+        drawer.scrollIntoView({block:"nearest", behavior:"auto"});
+        return;
+      }
+      setSelectionDrawerPresentation(true);
+      document.querySelector("#selection-drawer .drawer-close")?.focus({preventScroll:true});
     }
 
     function closeSelectionDrawer() {
-      document.getElementById("selection-drawer").classList.remove("open");
-      document.getElementById("selection-drawer").setAttribute("aria-hidden", "true");
-      document.getElementById("drawer-backdrop").classList.remove("open");
-      document.body.classList.remove("drawer-open");
+      setSelectionDrawerPresentation(false, true);
     }
+
+    function initializeAssessmentDock() {
+      setSelectionDrawerPresentation(false);
+      assessmentDesktop.addEventListener?.("change", () => setSelectionDrawerPresentation(false, true));
+      // Keep a mobile modal out of hidden receipt/history/offer views.
+      const observer = new MutationObserver(() => {
+        const drawer = document.getElementById("selection-drawer");
+        if (drawer.classList.contains("open") &&
+            (document.body.classList.contains("receipt-open") ||
+             document.body.classList.contains("history-open") ||
+             document.body.classList.contains("offer-result-open"))) closeSelectionDrawer();
+      });
+      observer.observe(document.body, {attributes:true, attributeFilter:["class"]});
+      document.addEventListener("keydown", event => {
+        const drawer = document.getElementById("selection-drawer");
+        if (event.key !== "Tab" || !drawer.classList.contains("open") || assessmentDesktop.matches) return;
+        const nodes = [...drawer.querySelectorAll("button:not(:disabled),input:not(:disabled),textarea:not(:disabled),a[href],[tabindex]")].filter(node => node.tabIndex >= 0 && node.getClientRects().length);
+        if (!nodes.length) return;
+        const first = nodes[0], last = nodes[nodes.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !drawer.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && (document.activeElement === last || !drawer.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
+      });
+    }
+    window.addEventListener("DOMContentLoaded", initializeAssessmentDock, {once:true});
 
     function renderSelectionDrawer() {
       const list = document.getElementById("selected-drawer-list");
