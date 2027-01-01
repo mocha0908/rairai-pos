@@ -1,0 +1,148 @@
+/* Candidate 07: compact RAIRAI assessment surface. No behavior or state changes. */
+.app-header{box-shadow:none;backdrop-filter:none;}
+.header-main{min-height:52px;gap:10px;}
+.brand-mark{width:34px;height:34px;border-radius:7px;box-shadow:none;background:var(--main);}
+.case-row{min-height:46px;gap:8px;padding-block:5px;}
+.case-tab,.new-case-btn,.waiting-select{min-height:44px;}
+.assessment-layout{gap:10px;}
+#control-panel{padding:0 12px 8px;}
+#control-panel .assessment-heading{padding:7px 0 3px;align-items:center;}
+#control-panel .assessment-kicker{font-size:.58rem;letter-spacing:.06em;}
+#control-panel .assessment-heading h1{font-size:.92rem;line-height:1.2;margin:1px 0 0;}
+#control-panel .assessment-hint{font-size:.66rem;}
+#control-panel .primary-fields{padding:6px 0;gap:8px;}
+#control-panel .search-field .field-label{margin-bottom:2px;font-size:.7rem;}
+#control-panel .search-input{min-height:44px;}
+#control-panel .receipt-cta-wrap{gap:6px;}
+#control-panel .create-product-btn,#control-panel .receipt-cta{min-height:44px;height:44px;padding-inline:10px;border-radius:6px;}
+#control-panel .filter-panel>summary{min-height:44px;padding:6px 8px;}
+#control-panel .results-toolbar{padding:5px 0 0;gap:6px;}
+#control-panel .results-hint{display:none;}
+#control-panel .results-summary{font-size:.74rem;}
+#control-panel .reset-filter-btn{min-height:40px;padding:5px 8px;}
+.assessment-catalog .loading-grid{margin-top:8px;}
+.assessment-rail .selection-drawer{min-height:0;}
+.assessment-rail .drawer-header{padding:8px 10px;}
+.assessment-rail .drawer-title{font-size:.78rem;}
+.assessment-rail .drawer-caption{font-size:.65rem;}
+.assessment-rail .drawer-empty{min-height:42px;padding:8px;font-size:.72rem;}
+.assessment-rail .drawer-list{max-height:220px;}
+.assessment-rail .footer-bar{padding:9px 10px;}
+.assessment-rail .total-block{margin-bottom:7px;}
+.assessment-rail .total-amount{font-size:1.35rem;}
+.assessment-rail .footer-actions{gap:5px;}
+.assessment-rail .footer-btn{min-height:44px;}
+.assessment-catalog .list-view .rank-table .qty-ctrl button{min-height:44px;}
+.assessment-catalog .product-card.has-value{border-color:var(--main);}
+.assessment-catalog .product-card:focus-within{outline:2px solid var(--pk-focus);outline-offset:2px;}
+@media(min-width:1180px){
+  .assessment-rail{top:108px;max-height:calc(100dvh - 120px);}
+  .assessment-rail .selection-drawer{min-height:0;}
+  .assessment-rail .drawer-empty{min-height:36px;}
+  .assessment-rail .footer-bar{padding:9px 11px;}
+  .assessment-rail .total-block{margin-bottom:7px;}
+}
+@media(761px <= width < 1180px){
+  .assessment-customer-card{grid-template-columns:minmax(150px,.45fr) minmax(0,1fr);}
+  .assessment-rail .selection-drawer{min-height:0;}
+  .assessment-rail .drawer-empty{min-height:38px;}
+}
+@media(max-width:760px){
+  :root{--footer-height:108px;}
+  body{padding-bottom:calc(var(--footer-height) + env(safe-area-inset-bottom) + 8px);}
+  .header-main,.case-row,.app-shell{padding-inline:8px;}
+  .header-main{min-height:48px;}
+  .brand{gap:7px;}
+  .brand-title{font-size:.78rem;}
+  .brand-subline{font-size:.6rem;}
+  .case-row{min-height:46px;gap:5px;}
+  .waiting-wrap{min-width:0;max-width:36%;}
+  .waiting-wrap .waiting-select{min-width:0;width:100%;font-size:.68rem;}
+  .new-case-btn{min-width:84px;padding-inline:8px;}
+  #control-panel{padding:0 8px 7px;}
+  #control-panel .assessment-heading{padding-block:6px 2px;}
+  #control-panel .primary-fields{gap:6px;padding-block:5px;}
+  #control-panel .receipt-cta-wrap{gap:5px;}
+  #control-panel .filter-panel>summary{gap:6px;font-size:.73rem;}
+  #control-panel .filter-summary{font-size:.65rem;}
+  #control-panel .results-toolbar{align-items:center;}
+  .assessment-rail .footer-bar{position:fixed;left:0;right:0;bottom:0;width:100%;z-index:1100;border-radius:0;border-left:0;border-right:0;box-shadow:0 -2px 8px #16213e14;background:var(--surface);}
+  .assessment-rail .footer-actions{grid-template-columns:1fr 1fr 1fr 1.2fr;}
+  .assessment-rail .footer-btn{font-size:.68rem;}
+  .assessment-catalog .list-view .rank-table .qty-ctrl{grid-template-columns:44px minmax(36px,1fr) 44px;}
+}
+@media(max-width:360px){
+  .brand-subline{display:none;}
+  .waiting-wrap{max-width:33%;}
+  #control-panel .receipt-cta-wrap{gap:4px;}
+  #control-panel .create-product-btn,#control-panel .receipt-cta{padding-inline:6px;font-size:.7rem;}
+}
+@media(prefers-reduced-motion:reduce){.assessment-catalog *,.assessment-rail *{scroll-behavior:auto!important;transition:none!important;animation:none!important;}}
+
+/* Independent fixture refinement: retain all native controls, remove repeated chrome. */
+.header-main{min-height:49px;}
+.case-row{min-height:46px;padding-block:2px;}
+.app-shell{padding-top:8px;}
+#control-panel .assessment-heading{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+#control-panel .primary-fields{padding:4px 0;gap:6px;}
+#control-panel .search-field .field-label{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+#control-panel .results-toolbar{padding:2px 0;min-height:44px;gap:4px;}
+#control-panel .results-toolbar .page-link-btn{min-height:38px;}
+#control-panel .filter-panel>summary{min-height:44px;padding:5px 8px;}
+.assessment-layout,.assessment-catalog,.assessment-rail,.assessment-customer-card{min-width:0;}
+@media(min-width:1180px){
+ #control-panel{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:3px 7px;padding-block:4px;}
+ #control-panel .primary-fields{grid-column:1/-1;}
+ #control-panel #filter-panel{grid-column:1;min-width:0;}
+ #control-panel #filter-panel[open]{grid-column:1/-1;}
+ #control-panel .results-toolbar{grid-column:2;}
+ #control-panel:has(#filter-panel[open]) .results-toolbar{grid-column:1/-1;}
+ .assessment-layout{gap:10px;}
+ .assessment-rail{top:108px;}
+}
+@media(min-width:1320px){
+ .assessment-layout{grid-template-columns:minmax(0,1fr) minmax(280px,310px);}
+ .assessment-catalog .list-view .product-card{grid-template-columns:50px minmax(0,1fr);gap:8px;padding:6px;}
+ .assessment-catalog .list-view .product-image-wrap{height:65px;min-height:65px;width:50px;}
+ .assessment-catalog .list-view .product-body{display:grid;grid-template-columns:minmax(100px,.24fr) minmax(0,1fr);align-items:center;gap:6px;}
+ .assessment-catalog .list-view .product-identity{grid-column:1;grid-row:1;min-width:0;}
+ .assessment-catalog .list-view .product-name{font-size:.8rem;line-height:1.3;}
+ .assessment-catalog .list-view .rank-table{grid-column:2;grid-row:1;min-width:0;}
+ .assessment-catalog .list-view .rank-table tbody{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;}
+ .assessment-catalog .list-view .rank-table tr{padding:3px;gap:2px;}
+ .assessment-catalog .list-view .rank-table .qty-ctrl{grid-template-columns:repeat(3,minmax(0,1fr));}
+ .assessment-catalog .list-view .rank-table .qty-num{min-width:0;}
+ .assessment-catalog .list-view .rank-table .qty-ctrl button{min-width:0;min-height:40px;}
+ .assessment-catalog .list-view .card-subtotal{grid-column:1/-1;margin:0;padding:0}
+}
+@media(max-width:760px){
+ .header-main{min-height:48px;}
+ .case-row{min-height:46px;padding-block:2px;}
+ .app-shell{padding-top:4px;}
+ .assessment-layout{gap:4px;}
+ .assessment-rail{gap:4px;}
+ .assessment-rail .assessment-customer-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;align-items:center;}
+ .assessment-rail .assessment-customer-name{padding:5px 6px;}
+ .assessment-rail .assessment-customer-name input{min-height:44px;}
+ .assessment-rail .assessment-customer-card #customer-info-panel:not([open]){align-self:center;}
+ .assessment-rail .assessment-customer-card #customer-info-panel[open]{grid-column:1/-1;}
+ #control-panel{padding:3px 6px;display:grid;gap:2px;}
+ #control-panel .primary-fields{padding:1px 0;gap:3px;}
+ #control-panel .receipt-cta-wrap .create-product-btn,#control-panel .receipt-cta-wrap .receipt-cta{min-height:44px;}
+ #control-panel .results-toolbar{padding:0;min-height:44px;}
+ #control-panel .results-toolbar .page-link-btn{min-height:36px;}
+ #control-panel .results-toolbar .results-copy{min-width:0;}
+ #control-panel .results-toolbar .results-summary{font-size:.68rem;}
+ .assessment-catalog .list-view .product-card{grid-template-columns:48px minmax(0,1fr);padding:5px;gap:4px;}
+ .assessment-catalog .list-view .product-image-wrap{height:62px;min-height:62px;}
+ .assessment-catalog .list-view .rank-table tbody{grid-template-columns:1fr;gap:2px;}
+ .assessment-catalog .list-view .rank-table tr{display:grid;grid-template-columns:26px minmax(55px,1fr) minmax(132px,.9fr);align-items:center;padding:1px 4px;gap:3px;min-height:46px;}
+ .assessment-catalog .list-view .rank-table .rank-label{grid-column:1;}
+ .assessment-catalog .list-view .rank-table .rank-price{grid-column:2;}
+ .assessment-catalog .list-view .rank-table .rank-control-cell{grid-column:3;}
+ .assessment-catalog .list-view .rank-table .qty-ctrl{grid-template-columns:44px minmax(34px,1fr) 44px;}
+ .assessment-catalog .list-view .rank-table .qty-num{min-width:0;}
+ .assessment-rail .footer-bar{z-index:1050;padding:5px 7px calc(5px + env(safe-area-inset-bottom));}
+ .assessment-rail .footer-btn{min-height:44px;}
+}
+@media(max-width:360px){.assessment-catalog .list-view .rank-table tr{grid-template-columns:24px minmax(50px,1fr) minmax(126px,.9fr);}}
